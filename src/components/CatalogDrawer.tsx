@@ -13,11 +13,14 @@ interface CatalogDrawerProps {
 }
 
 const CATEGORY_LABEL_MAP: Record<UniformCategory, string> = {
-  jerseys: 'Sport Jerseys',
+  moto_leather: 'Moto Leather',
+  moto_touring: 'Touring & MX Gear',
+  jerseys: 'Sports Wears',
   streetwear: 'Streetwear',
-  tracksuits: 'Tracksuits',
+  motorbike: 'Motorbike Wears',
+  tracksuits: 'Tracksuits & Street',
   footwear: 'Footwear',
-  bags: 'Kit Bags',
+  bags: 'Bags & Gear',
 };
 
 export const CatalogDrawer: React.FC<CatalogDrawerProps> = ({
@@ -48,7 +51,7 @@ export const CatalogDrawer: React.FC<CatalogDrawerProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 md:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Gemini Sports Product Catalog"
+      aria-label="DARSA IMPEX Product Catalog"
     >
       <div className="w-full max-w-6xl max-h-[88vh] rounded-3xl bg-white border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
         {/* Clean Header */}
@@ -139,7 +142,7 @@ export const CatalogDrawer: React.FC<CatalogDrawerProps> = ({
 
                   {/* Minimal Footer: Category & Name Only */}
                   <div className="bg-white px-4 py-3.5 border-t border-slate-100">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-emerald-700">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-amber-600">
                       {CATEGORY_LABEL_MAP[item.category]}
                     </p>
                     <h3 className="mt-0.5 text-sm font-bold text-slate-900 truncate">

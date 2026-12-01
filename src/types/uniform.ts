@@ -1,8 +1,17 @@
-export type UniformCategory = 'jerseys' | 'streetwear' | 'tracksuits' | 'footwear' | 'bags';
+export type UniformCategory =
+  | 'moto_leather'
+  | 'moto_touring'
+  | 'jerseys'
+  | 'streetwear'
+  | 'motorbike'
+  | 'tracksuits'
+  | 'footwear'
+  | 'bags';
 
 export type SportType =
   | 'All'
   | 'Streetwear'
+  | 'Motorbike'
   | 'Football'
   | 'Cricket'
   | 'Basketball'
@@ -24,6 +33,9 @@ export type GarmentSilhouette =
   | 'street_hoodie'
   | 'street_varsity'
   | 'street_crewneck'
+  | 'moto_jacket'
+  | 'moto_suit'
+  | 'moto_gloves'
   | 'tracksuit_puffer'
   | 'tracksuit_zip'
   | 'tracksuit_hoodie'
@@ -87,8 +99,10 @@ export interface EquippedSlot {
 export interface EquippedKit {
   top: EquippedSlot;
   streetwear: EquippedSlot;
+  motorbike: EquippedSlot;
+  motoTouring: EquippedSlot;
   tracksuit: EquippedSlot;
-  activeTopLayer: 'jersey' | 'streetwear' | 'tracksuit';
+  activeTopLayer: 'jersey' | 'streetwear' | 'moto_leather' | 'moto_touring' | 'tracksuit';
   footwear: EquippedSlot;
   bag: EquippedSlot;
   showBagOnStage: boolean;

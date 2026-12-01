@@ -37,7 +37,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (items.length === 0) return;
-    const refId = `GS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const refId = `DI-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     setSubmittedRef(refId);
   };
 
@@ -52,7 +52,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
       className="fixed inset-0 z-50 flex justify-end bg-slate-950/35"
       role="dialog"
       aria-modal="true"
-      aria-label="Gemini Sports Inquiry Bag Drawer"
+      aria-label="DARSA IMPEX Inquiry Bag Drawer"
     >
       <div className="w-full max-w-xl h-full bg-white border-l border-slate-200 shadow-2xl flex flex-col">
         {/* Header */}
@@ -125,7 +125,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                     Your inquiry bag is empty
                   </p>
                   <p className="text-xs text-slate-500 mt-1">
-                    Select any product in the 3D Studio and click &ldquo;Add to Quote&rdquo;.
+                    Select any product in the 3D Studio and click &ldquo;Add to Bag&rdquo;.
                   </p>
                 </div>
               ) : (
@@ -140,7 +140,7 @@ export const QuoteDrawer: React.FC<QuoteDrawerProps> = ({
                           <UniformThumbnail item={entry.item} colorway={entry.colorway} />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[11px] font-medium uppercase tracking-wider text-emerald-700 truncate">
+                          <p className="text-[11px] font-medium uppercase tracking-wider text-amber-600 truncate">
                             {entry.item.sport}
                           </p>
                           <h3 className="text-sm font-semibold text-slate-900 truncate">

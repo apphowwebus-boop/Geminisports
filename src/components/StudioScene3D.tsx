@@ -146,7 +146,7 @@ function createTopGarmentTexture(
   const backX = 384;
 
   if (item.category === 'jerseys' || item.silhouette !== 'tracksuit_puffer') {
-    const cleanTeam = (teamName || 'GEMINI').toUpperCase().slice(0, 14);
+    const cleanTeam = (teamName || 'DARSA IMPEX').toUpperCase().slice(0, 14);
     ctx.fillStyle = trim;
     ctx.font = '700 15px Outfit, sans-serif';
     ctx.textAlign = 'center';
@@ -1123,7 +1123,7 @@ export const StudioScene3D: React.FC<StudioScene3DProps> = ({ kit, focusTarget }
     <div
       ref={mountRef}
       className="w-full h-full cursor-grab active:cursor-grabbing select-none"
-      aria-label="Interactive 3D Gemini Sportwears Athlete Uniform Preview — Drag horizontally to rotate 360 degrees"
+      aria-label="Interactive 3D DARSA IMPEX Athlete Uniform Preview — Drag horizontally to rotate 360 degrees"
     />
   );
 };

@@ -10,6 +10,7 @@ interface CurvedCarouselProps {
   equippedColorwayIndex: number;
   disabled?: boolean;
   onSelectItem: (item: UniformItem) => void;
+  onHoverItem?: (item: UniformItem | null) => void;
 }
 
 // Arc slots flanking the unobstructed central athlete: +1 is the foreground active spotlight slot
@@ -21,6 +22,7 @@ export const CurvedCarousel: React.FC<CurvedCarouselProps> = ({
   equippedColorwayIndex,
   disabled = false,
   onSelectItem,
+  onHoverItem,
 }) => {
   const [viewportWidth, setViewportWidth] = useState(
     typeof window !== 'undefined' ? window.innerWidth : 1440,
@@ -139,14 +141,14 @@ export const CurvedCarousel: React.FC<CurvedCarouselProps> = ({
       className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
       style={{ perspective: '1450px' }}
     >
-      {/* Left / Right subtle studio arc steppers */}
+      {/* Left / Right stylish obsidian-gold studio arc steppers */}
       {items.length > 1 && (
         <>
           <button
             type="button"
             onClick={() => stepAndAutoEquip(-1)}
             aria-label="Previous uniform"
-            className="pointer-events-auto absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/70 hover:bg-white border border-white/90 shadow-md flex items-center justify-center text-slate-800 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 cursor-pointer"
+            className="pointer-events-auto absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[#0B0F19]/80 hover:bg-amber-400 border border-amber-400/50 shadow-xl backdrop-blur-md flex items-center justify-center text-white hover:text-slate-950 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -154,34 +156,37 @@ export const CurvedCarousel: React.FC<CurvedCarouselProps> = ({
             type="button"
             onClick={() => stepAndAutoEquip(1)}
             aria-label="Next uniform"
-            className="pointer-events-auto absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/70 hover:bg-white border border-white/90 shadow-md flex items-center justify-center text-slate-800 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 cursor-pointer"
+            className="pointer-events-auto absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[#0B0F19]/80 hover:bg-amber-400 border border-amber-400/50 shadow-xl backdrop-blur-md flex items-center justify-center text-white hover:text-slate-950 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
         </>
       )}
 
-      {/* Curved 3D Arc of Frosted Glass Real Product Cards */}
-      <div className="pointer-events-none relative w-full h-full flex items-center justify-center">
+      {/* Curved 3D Arc of Smoked-Obsidian & Gold Studio Cards */}
+      <div
+        onPointerLeave={() => onHoverItem?.(null)}
+        className="pointer-events-none relative w-full h-full flex items-center justify-center"
+      >
         {visibleCards.map(({ slot, item, isActiveSlot }) => {
           const absSlot = Math.abs(slot);
           const sign = slot < 0 ? -1 : 1;
 
           const baseX = isNarrow
-            ? 122
+            ? 128
             : isCompact
               ? absSlot === 1
-                ? 216
-                : 370
+                ? 226
+                : 380
               : absSlot === 1
-                ? 290
+                ? 304
                 : absSlot === 2
-                  ? 484
-                  : 636;
+                  ? 496
+                  : 646;
 
           const translateX = sign * baseX;
           const translateZ = absSlot === 1 ? 26 : absSlot === 2 ? -95 : -220;
-          const translateY = absSlot === 1 ? 30 : absSlot === 2 ? 16 : 2;
+          const translateY = absSlot === 1 ? 26 : absSlot === 2 ? 14 : 0;
           const rotateY = sign * (absSlot === 1 ? -14 : absSlot === 2 ? -28 : -42);
           const scale = isNarrow
             ? 0.8
@@ -190,7 +195,7 @@ export const CurvedCarousel: React.FC<CurvedCarouselProps> = ({
               : absSlot === 2
                 ? 0.82
                 : 0.65;
-          const opacity = absSlot === 1 ? 1 : absSlot === 2 ? 0.88 : 0.65;
+          const opacity = absSlot === 1 ? 1 : absSlot === 2 ? 0.88 : 0.68;
           const zIndex = absSlot === 1 ? 25 : absSlot === 2 ? 18 : 12;
 
           const activeColorway = isActiveSlot
@@ -203,38 +208,69 @@ export const CurvedCarousel: React.FC<CurvedCarouselProps> = ({
               type="button"
               data-carousel-card="true"
               onClick={() => onSelectItem(item)}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== 'touch') onHoverItem?.(item);
+              }}
+              onFocus={() => onHoverItem?.(item)}
               style={{
                 transform: `translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
                 opacity,
                 zIndex,
+                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
               }}
-              className={`pointer-events-auto group absolute flex flex-col items-center justify-between text-center rounded-2xl p-2.5 transition-all duration-300 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                isNarrow ? 'w-[128px] h-[168px]' : 'w-[164px] h-[204px]'
+              className={`pointer-events-auto group absolute flex flex-col items-center justify-between text-center rounded-[20px] p-2 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                isNarrow ? 'w-[132px] h-[174px]' : 'w-[168px] h-[212px]'
               } ${
                 isActiveSlot
-                  ? 'spatial-card-glass-active ring-2 ring-white/80 -translate-y-1'
-                  : 'spatial-card-glass hover:bg-white/55 hover:-translate-y-0.5'
+                  ? 'spatial-card-glass-active -translate-y-1'
+                  : 'spatial-card-glass hover:border-amber-400/45 hover:-translate-y-1'
               }`}
               aria-pressed={isActiveSlot}
               aria-label={`Equip ${item.name}`}
             >
-              {/* Translucent Product Frame letting background athlete bleed gently behind */}
-              <div className="relative w-full flex-1 rounded-xl bg-white/45 flex items-center justify-center overflow-hidden">
-                <BrandCrestSvg
-                  className="pointer-events-none absolute top-1.5 right-1.5 z-10 w-3.5 h-3.5 opacity-60"
-                  primaryColor="#0F172A"
-                  accentColor="#059669"
+              {/* Colorway-Reactive Spotlight Underglow on Active Card */}
+              {isActiveSlot && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-28 h-5 rounded-full blur-lg opacity-65 transition-colors duration-500"
+                  style={{
+                    background: `radial-gradient(ellipse at center, ${
+                      activeColorway?.primary || '#F8C300'
+                    }cc 0%, transparent 72%)`,
+                  }}
                 />
+              )}
+
+              {/* Subtle Gold Top Highlight Bar on Active Card */}
+              {isActiveSlot && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 inset-x-6 h-[2px] rounded-b-full bg-gradient-to-r from-transparent via-amber-400 to-transparent"
+                />
+              )}
+
+              {/* Studio Product Tile */}
+              <div className="relative w-full flex-1 rounded-[14px] bg-[#E3E7EE] ring-1 ring-white/20 flex items-center justify-center overflow-hidden shadow-inner">
+                <div className="pointer-events-none absolute top-1.5 right-1.5 z-10 rounded bg-[#0B0F19]/88 px-1 py-0.5 shadow-sm border border-white/10">
+                  <BrandCrestSvg className="w-8 h-3" />
+                </div>
                 <UniformThumbnail
                   item={item}
                   colorway={activeColorway}
-                  className="w-full h-full mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 
-              {/* Clean Product Name Only */}
-              <div className="w-full pt-2 px-1">
-                <p className="text-[12.5px] font-bold text-slate-950 leading-tight truncate">
+              {/* Sleek Smoked-Obsidian Footer Label */}
+              <div className="w-full pt-2 pb-0.5 px-1 flex items-center justify-center gap-1.5">
+                {isActiveSlot && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                )}
+                <p
+                  className={`text-[12px] font-bold leading-tight truncate ${
+                    isActiveSlot ? 'text-amber-300' : 'text-white/95'
+                  }`}
+                >
                   {item.name}
                 </p>
               </div>

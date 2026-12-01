@@ -12,58 +12,67 @@ export interface BrandedBgStage {
 
 export const BRANDED_BG_STAGES: BrandedBgStage[] = [
   {
-    id: 'street-hoodie',
-    label: 'Streetwear Hoodie',
-    caption: 'GS Apex Boxy Street Hoodie',
+    id: 'biker-couple-crimson',
+    label: 'Crimson Biker Couple',
+    caption: 'DARSA IMPEX Crimson Leather Duo',
     subjectSide: 'right',
-    imageUrl: '/src/assets/images/bg_seamless_hoodie_right_1795261068891.jpg',
-    objectPosition: '75% 20%',
-    alt: 'Model standing on rooftop at golden hour wearing Gemini Sports washed carbon streetwear hoodie',
+    imageUrl: '/src/assets/images/biker_couple_crimson_1795360897932.jpg',
+    objectPosition: '74% 24%',
+    alt: 'Biker couple standing beside black superbike inside paddock garage wearing crimson and black DARSA IMPEX leather jackets',
   },
   {
-    id: 'street-varsity',
-    label: 'Varsity Jacket',
-    caption: 'GS Heritage Varsity Jacket',
-    subjectSide: 'left',
-    imageUrl: '/src/assets/images/bg_seamless_varsity_left_1795261070565.jpg',
-    objectPosition: '24% 18%',
-    alt: 'Model standing inside concrete arena tunnel wearing Gemini Sports leather-sleeve varsity jacket',
+    id: 'biker-couple-cobalt-circuit',
+    label: 'Cobalt Circuit Couple',
+    caption: 'DARSA IMPEX Cobalt Race Suits',
+    subjectSide: 'right',
+    imageUrl: '/src/assets/images/biker_couple_cobalt_circuit_1795367726213.jpg',
+    objectPosition: '70% 22%',
+    alt: 'Sportbike couple in modern glass motorsport paddock garage wearing electric cobalt DARSA IMPEX leather racing suits',
   },
   {
-    id: 'football-pitch',
-    label: 'Football Kit',
-    caption: 'GS Pro Match Jersey & Cleats',
+    id: 'mx-desert-couple',
+    label: 'Desert MX Couple',
+    caption: 'DARSA IMPEX Offroad MX Kits',
     subjectSide: 'right',
-    imageUrl: '/src/assets/images/bg_seamless_football_right_1795261073963.jpg',
-    objectPosition: '76% 24%',
-    alt: 'Football striker dribbling under stadium floodlights in cobalt and neon Gemini Sports kit and cleats',
+    imageUrl: '/src/assets/images/mx_offroad_desert_scene_1795360930766.jpg',
+    objectPosition: '74% 24%',
+    alt: 'Motocross couple beside #21 and #16 dirt bikes on desert mountain ridge wearing flame orange DARSA IMPEX MX kits',
   },
   {
     id: 'basketball-court',
     label: 'Basketball Kit',
-    caption: 'GS Swingman & High-Tops',
+    caption: 'DARSA IMPEX Crimson Basketball Kit',
     subjectSide: 'left',
-    imageUrl: '/src/assets/images/bg_seamless_basketball_left_1795261074050.jpg',
+    imageUrl: '/src/assets/images/bg_di_basketball_match_1795347313320.jpg',
     objectPosition: '24% 22%',
-    alt: 'Basketball player driving down hardwood court wearing crimson Gemini Sports jersey and GS high-tops',
+    alt: 'Basketball player driving down hardwood court wearing crimson and white DARSA IMPEX basketball kit',
   },
   {
     id: 'cricket-stadium',
-    label: 'Cricket & Atelier',
-    caption: 'GS Honeycomb T20 Kit',
+    label: 'Cricket Wear',
+    caption: 'DARSA IMPEX Royal T20 Cricket Polo',
     subjectSide: 'right',
-    imageUrl: '/src/assets/images/bg_seamless_cricket_right_1795261073631.jpg',
+    imageUrl: '/src/assets/images/v4_bg_cricket_royal.jpg',
     objectPosition: '78% 18%',
-    alt: 'Cricketer walking onto floodlit stadium pitch wearing emerald and gold Gemini Sports polo',
+    alt: 'Cricketer walking onto floodlit stadium pitch wearing royal navy DARSA IMPEX cricket kit',
   },
   {
-    id: 'squad-tracksuit',
-    label: 'Tracksuits & Bags',
-    caption: 'GS Drill Suits & Holdall',
+    id: 'soccer-pitch',
+    label: 'Football Kits',
+    caption: 'DARSA IMPEX Crimson Football Kit',
+    subjectSide: 'right',
+    imageUrl: '/src/assets/images/v4_bg_soccer_crimson.jpg',
+    objectPosition: '76% 24%',
+    alt: 'Football striker dribbling under stadium floodlights in crimson DARSA IMPEX match kit',
+  },
+  {
+    id: 'streetwear-rooftop-couple',
+    label: 'Streetwear Couple',
+    caption: 'DARSA IMPEX Rooftop Streetwear Duo',
     subjectSide: 'left',
-    imageUrl: '/src/assets/images/bg_seamless_squad_left_1795261090454.jpg',
-    objectPosition: '26% 18%',
-    alt: 'Two athletes standing in stadium tunnel wearing Gemini Sports drill tracksuits carrying GS leather duffel',
+    imageUrl: '/src/assets/images/streetwear_couple_rooftop_1795367726564.jpg',
+    objectPosition: '36% 20%',
+    alt: 'Male and female models on blue-hour skyline rooftop wearing DARSA IMPEX heavyweight hoodie and varsity jacket',
   },
 ];
 
@@ -169,7 +178,7 @@ export const GlobalMatchBackdrop: React.FC = () => {
 
   return (
     <>
-      {/* FIXED FULL-VIEWPORT CLEAR BRANDED ATHLETE BACKDROP */}
+      {/* FIXED FULL-VIEWPORT CLEAR BRANDED ATHLETE / RIDER BACKDROP */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#060912] transition-opacity duration-300"
@@ -204,7 +213,7 @@ export const GlobalMatchBackdrop: React.FC = () => {
           );
         })}
 
-        {/* Directional Contrast Gradient: Shades ONLY behind the active card side so opposite athlete is 100% crystal clear */}
+        {/* Directional Contrast Gradient: Shades ONLY behind the active card side so opposite athlete/rider is crystal clear */}
         <div
           className="absolute inset-0 z-10 transition-all duration-700"
           style={{
@@ -215,13 +224,13 @@ export const GlobalMatchBackdrop: React.FC = () => {
         />
       </div>
 
-      {/* SLEEK BOTTOM-CENTER FLOATING LOOKBOOK STAGE NAVIGATOR */}
+      {/* SLEEK BOTTOM-RIGHT FLOATING LOOKBOOK STAGE NAVIGATOR */}
       {visibility > 0.65 && (
         <aside
-          aria-label="Gemini Sports backdrop reel switcher"
-          className="hidden lg:flex fixed bottom-4 right-5 z-30 items-center gap-2 rounded-2xl bg-[#080C15]/82 border border-white/15 px-3.5 py-2 shadow-2xl"
+          aria-label="DARSA IMPEX backdrop reel switcher"
+          className="hidden lg:flex fixed bottom-4 right-5 z-30 items-center gap-2 rounded-2xl bg-[#080C15]/88 border border-white/15 px-3.5 py-2 shadow-2xl"
         >
-          <span className="text-[11px] font-mono-tabular text-emerald-300 pr-2 border-r border-white/12 whitespace-nowrap">
+          <span className="text-[11px] font-mono-tabular text-amber-400 pr-2 border-r border-white/12 whitespace-nowrap">
             {activeStage.caption} · {Math.round(scrollProgress * 100)}%
           </span>
           <div className="flex items-center gap-1.5">
@@ -236,7 +245,7 @@ export const GlobalMatchBackdrop: React.FC = () => {
                   onClick={() => jumpToStage(idx)}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     isActive
-                      ? 'w-6 bg-emerald-400'
+                      ? 'w-6 bg-amber-400'
                       : 'w-2 bg-white/30 hover:bg-white/60'
                   }`}
                 />

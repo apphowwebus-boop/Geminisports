@@ -12,25 +12,25 @@ const CAPABILITIES = [
   {
     title: '01. Full Dye Sublimation & Cut-and-Sew',
     detail:
-      'Zero-fade Italian ink sublimation across front, back, collar, and sleeve panels with 4-needle flatlock seams built for high-contact match play.',
+      'Zero-fade Italian ink sublimation across front, back, collar, and sleeve panels with 4-needle flatlock seams built for pro teamwear.',
     spec: '300+ Custom Pantone Matches · Zero Peeling',
   },
   {
-    title: '02. Sportswear & Streetwear Fabric Library',
+    title: '02. Sportswear, Streetwear & Motorbike Gear',
     detail:
-      'In-house knitting and GSM calibration across 130gsm Micro-Mesh, 160gsm Dry-Fit Interlock, 420gsm Washed French Terry, and 500gsm Varsity Melton Wool.',
-    spec: 'Moisture-Wicking · Enzyme Wash · Heavy Fleece',
+      'Vertical Sialkot production across 160gsm Dry-Fit Interlock, 420gsm French Terry hoodies, 600D Cordura armor, and 1.3mm cowhide moto suits.',
+    spec: 'CE Armor Ready · Enzyme Wash · Moisture-Wicking',
   },
   {
     title: '03. Crests, Chenille Embroidery & Hardware',
     detail:
-      'Raised 3D silicone GS heat-transfers, boucle chenille streetwear patches, YKK concealed zippers, and bar-tack reinforced stress points.',
+      'Raised 3D silicone DARSA IMPEX heat-transfers, boucle chenille varsity patches, YKK concealed zippers, and bar-tack reinforced stress points.',
     spec: 'Sample Dispatch in 7 Days · Bulk in 14–21 Days',
   },
   {
     title: '04. Global B2B Supply & Private Label',
     detail:
-      'Dedicated factory-direct export supply for clubs, academies, streetwear labels, and retailers with custom hangtags and polybag packaging.',
+      'Since 2015, factory-direct export supply for clubs, academies, motorcycle labels, and streetwear brands with custom woven tags and packaging.',
     spec: 'Low MOQ from 12–15 Units · DHL / FedEx Air Cargo',
   },
 ];
@@ -44,17 +44,17 @@ export const ManufacturingModal: React.FC<ManufacturingModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 p-4 md:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 md:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label="Gemini Sports Manufacturing Capabilities"
+      aria-label="DARSA IMPEX Manufacturing Capabilities"
     >
       <div className="w-full max-w-4xl max-h-[88vh] rounded-2xl bg-white border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
           <div className="space-y-1">
             <BrandLogo variant="light" size="sm" />
             <p className="text-xs text-slate-500">
-              Direct-from-factory sportswear &amp; streetwear production · OEM, ODM, and custom teamwear supply
+              Sialkot, Pakistan · Est. 2015 · Direct-from-factory sportswear, streetwear &amp; motorbike gear OEM
             </p>
           </div>
           <button

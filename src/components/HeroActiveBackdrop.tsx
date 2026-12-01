@@ -24,7 +24,7 @@ export const HeroActiveBackdrop: React.FC<HeroActiveBackdropProps> = ({
     const tick = (now: number) => {
       if (!mq.matches && now - lastTick > 42) {
         lastTick = now;
-        setLiveTime(now * 0.0004);
+        setLiveTime(now * 0.00045);
       }
       rafId = window.requestAnimationFrame(tick);
     };
@@ -36,19 +36,19 @@ export const HeroActiveBackdrop: React.FC<HeroActiveBackdropProps> = ({
     };
   }, []);
 
-  const driftX = reducedMotion ? 0 : Math.sin(liveTime) * 1.1;
-  const driftY = reducedMotion ? 0 : Math.cos(liveTime * 0.8) * 0.8;
-  const scale = reducedMotion ? 1.02 : 1.04 + (Math.sin(liveTime * 0.65) + 1) * 0.014;
+  const driftX = reducedMotion ? 0 : Math.sin(liveTime) * 1.3;
+  const driftY = reducedMotion ? 0 : Math.cos(liveTime * 0.85) * 0.85;
+  const scale = reducedMotion ? 1.03 : 1.05 + (Math.sin(liveTime * 0.7) + 1) * 0.015;
 
-  // Subtle accent hue tint when colorway swatch is switched (subtle enough to keep stadium lights natural)
-  const accentGlow = colorway?.primary || '#10B981';
+  const accentGlow = colorway?.primary || '#F8C300';
+  const trimGlow = colorway?.trim || '#F8C300';
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#080C15]"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#060912]"
     >
-      {/* Active Sport / Streetwear Live Scene matching the currently selected product */}
+      {/* Active Rider / Athlete Live Scene matching selected product */}
       <div
         key={activeItem.actionBackdropUrl}
         className="absolute inset-0 will-change-transform animate-[fadeIn_450ms_ease-out]"
@@ -58,7 +58,7 @@ export const HeroActiveBackdrop: React.FC<HeroActiveBackdropProps> = ({
       >
         <img
           src={activeItem.actionBackdropUrl}
-          alt={`${activeItem.name} live sport backdrop`}
+          alt={`${activeItem.name} live action backdrop`}
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover"
           style={{
@@ -67,20 +67,34 @@ export const HeroActiveBackdrop: React.FC<HeroActiveBackdropProps> = ({
         />
       </div>
 
-      {/* Light Balanced Overlay: keeps background athlete & garment bright and crystal visible */}
+      {/* Balanced Atmospheric Scrim */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(7, 11, 20, 0.24) 0%, rgba(7, 11, 20, 0.04) 40%, rgba(7, 11, 20, 0.12) 72%, rgba(7, 11, 20, 0.52) 100%)',
+            'linear-gradient(180deg, rgba(6, 9, 18, 0.34) 0%, rgba(6, 9, 18, 0.08) 42%, rgba(6, 9, 18, 0.2) 72%, rgba(6, 9, 18, 0.65) 100%)',
         }}
       />
 
-      {/* Very Subtle Rim Glow */}
+      {/* Dual-Tone Studio Spotlight Cones Reactive to Product Colorway */}
       <div
-        className="absolute inset-0 opacity-10 transition-colors duration-500"
+        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[78vw] h-[55vh] opacity-30 blur-3xl transition-colors duration-700"
         style={{
-          background: `radial-gradient(ellipse 65% 55% at 50% 48%, ${accentGlow} 0%, transparent 72%)`,
+          background: `radial-gradient(ellipse at 50% 18%, ${accentGlow}55 0%, ${trimGlow}22 45%, transparent 75%)`,
+        }}
+      />
+
+      {/* Subtle Kinetic Horizon Light Streaks for Track & Sport Depth */}
+      <div className="hero-speed-streak absolute inset-x-[-10%] top-[46%] h-px opacity-30 transition-colors duration-500"
+        style={{
+          background: `linear-gradient(90deg, transparent 0%, ${trimGlow}66 35%, ${accentGlow}99 55%, transparent 100%)`,
+        }}
+      />
+      <div
+        className="hero-speed-streak absolute inset-x-[-15%] top-[62%] h-[2px] opacity-20 blur-[1px] transition-colors duration-500"
+        style={{
+          animationDelay: '-3.5s',
+          background: `linear-gradient(90deg, transparent 0%, ${accentGlow}88 45%, ${trimGlow}66 70%, transparent 100%)`,
         }}
       />
     </div>
